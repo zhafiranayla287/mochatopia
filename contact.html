@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Mocha-Topia Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <main class="container">
+    <h2>Contact Us</h2>
+    <p>Send a message — demo form with client-side validation.</p>
+
+    <form id="contactForm" onsubmit="return validateForm()" novalidate>
+      <label for="name">Full Name *</label>
+      <input id="name" name="name" type="text" required>
+
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="text" required>
+
+      <label for="password">Password * (demo)</label>
+      <input id="password" name="password" type="password" required>
+
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        <option value="">-- Select --</option>
+        <option value="feedback">Feedback</option>
+        <option value="collab">Collaboration</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label>Visit Type *</label>
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <label>Dine In<input type="radio" name="visit" value="dinein" required></label>
+        <label>Takeaway<input type="radio" name="visit" value="takeaway"></label>
+      </div>
+
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <label>Subscribe to newsletter<input type="checkbox" id="subscribe"></label>
+      </div>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4"></textarea>
+
+      <button class="btn" type="submit">Send Message</button>
+      <div id="formMsg" aria-live="polite" style="margin-top:12px;"></div>
+    </form>
+  </main>
+
+  <script>
+    function validateForm(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pwd = document.getElementById('password').value;
+      const radios = document.getElementsByName('visit');
+      const msg = document.getElementById('formMsg');
+
+      if(name.length < 2){ 
+        msg.textContent = 'Please enter your name.'; 
+        msg.style.color='#a00'; 
+        return false; }
+
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ 
+        msg.textContent = 'Please enter a valid email.'; 
+        msg.style.color='#a00'; 
+        return false; }
+
+      if(pwd.length < 6){ 
+        msg.textContent = 'Password must be at least 6 chars.'; 
+        msg.style.color='#a00'; 
+        return false; }
+
+      let checked = false;
+      for(const r of radios) if(r.checked) checked = true;
+      if(!checked){ 
+        msg.textContent = 'Please select a visit type.'; 
+        msg.style.color='#a00'; return false; }
+
+      msg.textContent = 'Message sent (demo). Thank you!'; 
+      msg.style.color='#2f855a';
+      return false;
+    }
+  </script>
+</body>
+</html>

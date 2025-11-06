@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mocha Topia Nav</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #F2D1B6;
+      color: #7F5C46;
+      overflow-y: auto;
+    }
+
+    .sidebar {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 10px;
+      box-sizing: border-box;
+      border-right: 2px solid rgba(127, 92, 70, 0.15);
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .logo img {
+      width: 200px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .slogan {
+      font-size: 12px;
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      display: block;
+      text-decoration: none;
+      color: #7F5C46;
+      font-weight: 600;
+      margin: 10px 0;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #5e3e2e;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <div class="logo">
+      <img src="images/logo.png" alt="Mocha Topia Logo">
+    </div>
+    <div class="slogan">"Bad mood? Reboot with coffee."</div>
+    <nav>
+      <a href="home.html" target="main">Home</a>
+      <a href="about.html" target="main">About</a>
+      <a href="drinks.html" target="main">Drinks</a>
+      <a href="food.html" target="main">Food</a>
+      <a href="gallery.html" target="main">Gallery</a>
+      <a href="contact.html" target="main">Contact</a>
+    </nav>
+  </div>
+</body>
+
+</html>
